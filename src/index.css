@@ -1,0 +1,140 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --color-accent: #1ed760;
+  --color-accent-hover: #3be477;
+  --color-canvas: #09090b;
+  --color-surface: #121215;
+  --color-surface-hover: #1b1b20;
+  --color-surface-active: #24242b;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    font-family: var(--font-sans);
+    background-color: #09090b;
+    color: #fafafa;
+  }
+
+  body {
+    overflow: hidden;
+    height: 100dvh;
+    width: 100vw;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Clean minimal scrollbars for dark listening room */
+.vibe-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.vibe-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.vibe-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+.vibe-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Sleek custom range slider (Spotify-style progress & volume) */
+input[type="range"].vibe-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].vibe-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+input[type="range"].vibe-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 12px;
+  width: 12px;
+  border-radius: 9999px;
+  background: #ffffff;
+  margin-top: -4px;
+  opacity: 0;
+  transition: opacity 150ms cubic-bezier(0.16, 1, 0.3, 1), transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.group\/slider:hover input[type="range"].vibe-slider::-webkit-slider-thumb,
+input[type="range"].vibe-slider:focus-visible::-webkit-slider-thumb,
+input[type="range"].vibe-slider:active::-webkit-slider-thumb {
+  opacity: 1;
+}
+
+input[type="range"].vibe-slider::-moz-range-thumb {
+  height: 12px;
+  width: 12px;
+  border: none;
+  border-radius: 9999px;
+  background: #ffffff;
+  opacity: 0;
+  transition: opacity 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group\/slider:hover input[type="range"].vibe-slider::-moz-range-thumb,
+input[type="range"].vibe-slider:focus-visible::-moz-range-thumb {
+  opacity: 1;
+}
+
+/* Audio equalizer bars for currently playing row */
+@keyframes vibe-bar {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.vibe-eq-bar {
+  transform-origin: bottom;
+  animation: vibe-bar 0.9s ease-in-out infinite;
+}
+
+.vibe-eq-bar:nth-child(2) {
+  animation-delay: -0.3s;
+  animation-duration: 0.72s;
+}
+
+.vibe-eq-bar:nth-child(3) {
+  animation-delay: -0.55s;
+  animation-duration: 0.85s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vibe-eq-bar {
+    animation: none;
+    transform: scaleY(0.65);
+  }
+}

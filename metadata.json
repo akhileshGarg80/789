@@ -1,0 +1,6 @@
+{
+  "name": "VibeTube",
+  "description": "A clean, distraction-free YouTube music player with fresh trending feeds, instant search, and smart similar-song auto-next.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
